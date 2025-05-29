@@ -4,4 +4,5 @@ export type MockData = {
 	code: number;
 	headers: Record<string, string>;
 	body: Uint8Array | null;
+	delay?: number;
 };

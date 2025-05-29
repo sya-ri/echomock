@@ -9,6 +9,7 @@ A lightweight and flexible API mocking tool that focuses on accurate response ha
 
 - 🔄 **Request Body Echo**: Automatically returns request body as response body
 - 🎯 **Dynamic Headers**: Set response headers using `X-ECHOMOCK-RES-<HEADER_NAME>` format
+- ⏱️ **Response Delay**: Simulate network latency with `X-ECHOMOCK-DELAY` header
 - 📝 **RESTful API**: Manage mocks through simple REST endpoints
 - 🚀 **Simple Integration**: Easy to use in any development or testing environment
 - 💻 **CLI Support**: Start the server directly with `npx @sya-ri/echomock`
@@ -32,6 +33,7 @@ curl -X POST --location "http://localhost:8080/echomock" \
     -H "X-ECHOMOCK-METHOD: GET" \
     -H "X-ECHOMOCK-PATH: /example" \
     -H "X-ECHOMOCK-CODE: 200" \
+    -H "X-ECHOMOCK-DELAY: 1000" \
     -H "X-ECHOMOCK-RES-Content-Type: application/json" \
     -d '{ "message": "hello from echomock!!" }'
 ```
@@ -72,6 +74,7 @@ await registerMock({
   method: "GET",
   path: "/example",
   code: 200,
+  delay: 1000, // Delay response by 1 second
   headers: {
     "Content-Type": "application/json"
   },
@@ -93,6 +96,7 @@ deleteAllMocks();
 - **Development**: Mock external services during development
 - **Integration Testing**: Test API integrations without real endpoints
 - **Load Testing**: Simulate various API responses for performance testing
+- **Network Simulation**: Test application behavior under different network conditions
 
 ## Contributing
 

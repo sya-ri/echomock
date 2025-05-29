@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import {
 	X_ECHOMOCK_CODE,
+	X_ECHOMOCK_DELAY,
 	X_ECHOMOCK_METHOD,
 	X_ECHOMOCK_PATH,
 	X_ECHOMOCK_RES,
@@ -54,12 +55,24 @@ export default new Hono()
 		const body = c.req.raw.body
 			? new Uint8Array(await c.req.arrayBuffer())
 			: null;
+		const rawDelay = c.req.header(X_ECHOMOCK_DELAY);
+		const delay =
+			rawDelay !== undefined ? Number.parseInt(rawDelay) : undefined;
+		if (delay !== undefined && Number.isNaN(delay)) {
+			return c.json(
+				{
+					message: `${X_ECHOMOCK_DELAY} must be integer, actual ${rawCode}`,
+				},
+				400,
+			);
+		}
 		registerMock({
 			method,
 			path,
 			code,
 			headers,
 			body,
+			delay,
 		});
 		return c.json({
 			message: "Successfully registered",
@@ -110,6 +123,9 @@ export default new Hono()
 				},
 				404,
 			);
+		}
+		if (mock.delay) {
+			await new Promise((resolve) => setTimeout(resolve, mock.delay));
 		}
 		return new Response(mock.body, {
 			status: mock.code,
