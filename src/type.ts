@@ -5,4 +5,5 @@ export type MockData = {
 	headers: Record<string, string>;
 	body: Uint8Array | null;
 	delay?: number;
+	onRequest?: (req: Request) => void;
 };

@@ -124,6 +124,9 @@ export default new Hono()
 				404,
 			);
 		}
+		if (mock.onRequest) {
+			mock.onRequest(c.req.raw.clone());
+		}
 		if (mock.delay) {
 			await new Promise((resolve) => setTimeout(resolve, mock.delay));
 		}
