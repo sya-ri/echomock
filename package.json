@@ -40,6 +40,7 @@
 	"scripts": {
 		"build": "tsc",
 		"check": "biome check",
+		"test": "npm run build && node --test",
 		"dev": "tsx watch src/bin/start.ts",
 		"fix": "biome check --write",
 		"prepublishOnly": "npm run build",
@@ -48,16 +49,16 @@
 		"postversion": "git push && git push --tags"
 	},
 	"dependencies": {
-		"@hono/node-server": "1.19.20",
-		"hono": "4.13.28"
+		"@hono/node-server": "2.2.0",
+		"hono": "5.0.6"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.12",
-		"@types/node": "24.19.5",
+		"@types/node": "26.6.12",
 		"tsx": "4.23.18",
 		"typescript": "7.1.2"
 	},
 	"engines": {
-		"node": ">=18.0.0"
+		"node": ">=22.12.0"
 	}
 }
