@@ -130,7 +130,7 @@ export default new Hono()
 		if (mock.delay) {
 			await new Promise((resolve) => setTimeout(resolve, mock.delay));
 		}
-		return new Response(mock.body, {
+		return new Response(mock.body?.slice(), {
 			status: mock.code,
 			headers: mock.headers,
 		});

@@ -1,6 +1,6 @@
 import {
-	serve as honoServe,
 	type ServerType as HonoServerType,
+	serve as honoServe,
 } from "@hono/node-server";
 import app from "./app.js";
 import { deleteAllMocks, deleteMock, registerMock } from "./store.js";
@@ -14,4 +14,4 @@ export const serve = (port = 8080): ServerType => {
 	});
 };
 
-export { registerMock, deleteMock, deleteAllMocks };
+export { deleteAllMocks, deleteMock, registerMock };

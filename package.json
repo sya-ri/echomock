@@ -2,7 +2,14 @@
 	"name": "@sya-ri/echomock",
 	"version": "0.2.2",
 	"description": "A lightweight and flexible API mocking tool that focuses on accurate response handling",
-	"keywords": ["mock", "api", "testing", "development", "echo", "server"],
+	"keywords": [
+		"mock",
+		"api",
+		"testing",
+		"development",
+		"echo",
+		"server"
+	],
 	"homepage": "https://github.com/sya-ri/echomock#readme",
 	"bugs": {
 		"url": "https://github.com/sya-ri/echomock/issues"
@@ -25,10 +32,15 @@
 	"bin": {
 		"echomock": "./dist/bin/start.js"
 	},
-	"files": ["dist", "README.md", "LICENSE"],
+	"files": [
+		"dist",
+		"README.md",
+		"LICENSE"
+	],
 	"scripts": {
 		"build": "tsc",
 		"check": "biome check",
+		"test": "npm run build && node --test",
 		"dev": "tsx watch src/bin/start.ts",
 		"fix": "biome check --write",
 		"prepublishOnly": "npm run build",
@@ -37,16 +49,16 @@
 		"postversion": "git push && git push --tags"
 	},
 	"dependencies": {
-		"@hono/node-server": "1.14.2",
-		"hono": "4.7.10"
+		"@hono/node-server": "2.2.0",
+		"hono": "5.0.6"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "1.9.4",
-		"@types/node": "22.15.21",
-		"tsx": "4.19.4",
-		"typescript": "5.8.3"
+		"@biomejs/biome": "2.6.12",
+		"@types/node": "26.6.12",
+		"tsx": "4.23.18",
+		"typescript": "7.1.2"
 	},
 	"engines": {
-		"node": ">=18.0.0"
+		"node": ">=22.12.0"
 	}
 }

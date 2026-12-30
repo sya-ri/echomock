@@ -17,6 +17,8 @@ A lightweight and flexible API mocking tool that focuses on accurate response ha
 
 ## Quick Start
 
+echomock requires Node.js 22.12.0 or later.
+
 ### CLI Usage
 
 1. Start the server:
